@@ -30,4 +30,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Relacion muchos a uno con clientes
+    public function client()
+    {
+        return $this->belongsTo(Client::class);
+    }
+
+    // Relacion 1 a muchos con posts
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
 }
